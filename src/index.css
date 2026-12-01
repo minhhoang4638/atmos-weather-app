@@ -7,7 +7,7 @@ body {
   font-family: Arial, sans-serif;
  background-image:
   linear-gradient(rgba(15, 20, 35, 0.4), rgba(15, 20, 35, 0.4)),
-  url('./assets/weather-bg2.jpg');
+  url('./assets/weather-bg3.webp');
 background-size: cover;
 background-position: center;
 background-attachment: fixed;
