@@ -201,32 +201,8 @@ setDailyForecast(forecastData.daily)
     <main className="app">
      <h1 className="app-title">Atmos</h1>
       <p className="app-description">{t.description}</p>
-      <div className="unit-toggle">
-  <button type="button" onClick={() => setUnit('C')} disabled={unit === 'C'}>
-    °C
-  </button>
-  <button type="button" onClick={() => setUnit('F')} disabled={unit === 'F'}>
-    °F
-  </button>
-</div>
-<div className="language-toggle">
-  <button
-    type="button"
-    onClick={() => setLanguage('vi')}
-    disabled={language === 'vi'}
-  >
-    VI
-  </button>
-
-  <button
-    type="button"
-    onClick={() => setLanguage('en')}
-    disabled={language === 'en'}
-  >
-    EN
-  </button>
-</div>
-      <form
+      
+<form
   className="search-form"
   onSubmit={(event) => {
     event.preventDefault()
@@ -234,21 +210,65 @@ setDailyForecast(forecastData.daily)
   }}
 >
   <input
-  className="city-input"
-  type="text"
-  placeholder={t.inputPlaceholder}
-  value={city}
-  onChange={(event) => setCity(event.target.value)}
-/>
-  <button
-  className="search-button"
-  type="submit"
-   disabled={loading}
->
-  {loading ? t.loading : t.search}
-  
-</button>
-   </form>
+    className="city-input"
+    type="text"
+    placeholder={t.inputPlaceholder}
+    value={city}
+    onChange={(event) => setCity(event.target.value)}
+  />
+
+  <div className="search-actions">
+    <div className="unit-toggle">
+      <button
+        type="button"
+        className={unit === 'C' ? 'active' : ''}
+        aria-pressed={unit === 'C'}
+        onClick={() => setUnit('C')}
+      >
+        °C
+      </button>
+
+      <button
+        type="button"
+        className={unit === 'F' ? 'active' : ''}
+        aria-pressed={unit === 'F'}
+        onClick={() => setUnit('F')}
+      >
+        °F
+      </button>
+    </div>
+
+    <div className="language-toggle">
+      <button
+        type="button"
+        className={language === 'vi' ? 'active' : ''}
+        aria-pressed={language === 'vi'}
+        onClick={() => setLanguage('vi')}
+      >
+        VI
+      </button>
+
+      <button
+        type="button"
+        className={language === 'en' ? 'active' : ''}
+        aria-pressed={language === 'en'}
+        onClick={() => setLanguage('en')}
+      >
+        EN
+      </button>
+    </div>
+
+    <button
+      className="search-button"
+      type="submit"
+      disabled={loading}
+    >
+      {loading ? t.loading : t.search}
+    </button>
+  </div>
+</form>
+    
+
    {favorites.length > 0 && (
   <section className="favorites-card">
     <h2>{t.favorites}</h2>
@@ -327,7 +347,7 @@ setDailyForecast(forecastData.daily)
     <div className="forecast-list">
       {dailyForecast.time.map((date, index) => (
         <article className="forecast-day" key={date}>
-          <p>
+          <p className="forecast-date">
             {new Date(`${date}T00:00:00`).toLocaleDateString(language === 'vi' ? 'vi-VN' : 'en-US', {
               weekday: 'short',
               day: 'numeric',
