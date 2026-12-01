@@ -1,0 +1,20 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+ background-image:
+  linear-gradient(rgba(15, 20, 35, 0.4), rgba(15, 20, 35, 0.4)),
+  url('./assets/weather-bg2.jpg');
+background-size: cover;
+background-position: center;
+background-attachment: fixed;
+  color: #1f2933;
+}
+
+button,
+input {
+  font: inherit;
+}
