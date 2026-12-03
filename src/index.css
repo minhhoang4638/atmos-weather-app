@@ -17,4 +17,33 @@ background-attachment: fixed;
 button,
 input {
   font: inherit;
+}body {
+  position: relative;
+  isolation: isolate;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-color: transparent;
+  pointer-events: none;
+  transition: background-color 0.8s ease;
+}
+
+body:has(.app.weather-sunny)::before {
+  background-color: rgba(255, 190, 60, 0.28);
+}
+
+body:has(.app.weather-cloudy)::before {
+  background-color: rgba(100, 115, 140, 0.24);
+}
+
+body:has(.app.weather-rainy)::before {
+  background-color: rgba(45, 105, 180, 0.35);
+}
+
+body:has(.app.weather-stormy)::before {
+  background-color: rgba(25, 38, 85, 0.48);
 }
