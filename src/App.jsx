@@ -72,6 +72,8 @@ function App() {
         {
           id: currentPlace.id,
           name: currentPlace.name,
+          nameVi: currentPlace.nameVi || currentPlace.name,
+          nameEn: currentPlace.nameEn || currentPlace.name,
           latitude: currentPlace.latitude,
           longitude: currentPlace.longitude,
         },
@@ -100,7 +102,7 @@ function App() {
     setLoading(true)
 
     try {
-      const place = await searchCityByName(cityName, language)
+      const place = await searchCityByName(cityName)
       if (!place) {
         setError(t.cityNotFound)
         return
@@ -120,7 +122,9 @@ function App() {
       return
     }
 
-    setCity(fav.name)
+    const favDisplayName =
+      language === 'en' ? fav.nameEn || fav.name : fav.nameVi || fav.name
+    setCity(favDisplayName)
     setError('')
     setLoading(true)
 
@@ -134,6 +138,11 @@ function App() {
   }
 
   const weatherTheme = weatherThemes[weather?.weather_code] || 'cloudy'
+  const displayedCityName = !currentPlace
+    ? searchedCity
+    : language === 'en'
+      ? currentPlace.nameEn || currentPlace.name
+      : currentPlace.nameVi || currentPlace.name
 
   return (
     <main className={`app weather-${weatherTheme}`}>
@@ -159,13 +168,14 @@ function App() {
         favorites={favorites}
         loading={loading}
         onSelect={handleSelectFavorite}
+        language={language}
         t={t}
       />
 
       {error && <p className="error-message">{error}</p>}
 
       <CurrentWeather
-        cityName={searchedCity}
+        cityName={displayedCityName}
         weather={weather}
         weatherTheme={weatherTheme}
         unit={unit}

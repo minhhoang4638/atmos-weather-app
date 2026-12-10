@@ -1,4 +1,4 @@
-export default function FavoritesList({ favorites, loading, onSelect, t }) {
+export default function FavoritesList({ favorites, loading, onSelect, language, t }) {
   if (favorites.length === 0) return null
 
   return (
@@ -8,7 +8,12 @@ export default function FavoritesList({ favorites, loading, onSelect, t }) {
       <div className="favorites-list">
         {favorites.map((favoriteCity) => {
           const favKey = typeof favoriteCity === 'string' ? favoriteCity : favoriteCity.id
-          const favName = typeof favoriteCity === 'string' ? favoriteCity : favoriteCity.name
+          const favName =
+            typeof favoriteCity === 'string'
+              ? favoriteCity
+              : language === 'en'
+                ? favoriteCity.nameEn || favoriteCity.name
+                : favoriteCity.nameVi || favoriteCity.name
 
           return (
             <button
