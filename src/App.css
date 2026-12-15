@@ -221,17 +221,38 @@
   margin: 0 0 8px;
 }
 
+.clothing-card {
+  margin-top: 20px;
+  padding: 20px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: white;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.clothing-card h2 {
+  margin: 0 0 8px;
+}
+
 .clothing-card p {
   margin: 0;
   line-height: 1.5;
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .forecast-card {
   margin-top: 20px;
   padding: 24px;
-  border: 1px solid #dce5df;
+  border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 16px;
-  background: white;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: white;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 }
 
 .forecast-card h2 {
@@ -249,16 +270,18 @@
   min-width: 0;
   box-sizing: border-box;
   padding: 12px 6px;
-  border: 1px solid #e1e8e4;
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 16px;
-  background: #f3f6f4;
+  background: rgba(0, 0, 0, 0.18);
+  color: white;
   text-align: center;
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
 }
 
 .forecast-day:hover {
   transform: translateY(-4px);
-  box-shadow: 0 10px 22px rgba(31, 41, 51, 0.1);
+  background: rgba(0, 0, 0, 0.28);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.2);
 }
 
 .forecast-day p {
@@ -487,6 +510,24 @@
   93%, 97% {
     opacity: 0.85;
   }
+}/* Tông cam ấm đồng bộ khi trời nắng */
+.app.weather-sunny .clothing-card,
+.app.weather-sunny .forecast-card {
+  background: rgba(180, 83, 9, 0.35);
+  border-color: rgba(253, 230, 138, 0.3);
+}
+
+.app.weather-sunny .forecast-day {
+  background: rgba(120, 53, 15, 0.35);
+}
+
+/* Tông xanh trầm đồng bộ khi trời mưa / giông */
+.app.weather-rainy .clothing-card,
+.app.weather-rainy .forecast-card,
+.app.weather-stormy .clothing-card,
+.app.weather-stormy .forecast-card {
+  background: rgba(30, 58, 138, 0.35);
+  border-color: rgba(147, 197, 253, 0.28);
 }
 
   

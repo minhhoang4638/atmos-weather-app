@@ -54,5 +54,6 @@
     savedFavorite: '♥ Favorited',
     weatherData: 'Weather data from',
     cityLabel: 'City',
+    
   },
 }

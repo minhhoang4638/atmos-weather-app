@@ -21,7 +21,6 @@ function App() {
   const [unit, setUnit] = useState('C')
   const [language, setLanguage] = useState('vi')
   const t = translations[language]
-
   const [favorites, setFavorites] = useState(() => {
     try {
       const saved = JSON.parse(localStorage.getItem('atmos-favorites') || '[]')
@@ -37,7 +36,7 @@ function App() {
 
   useEffect(() => {
     handleSearch('Ho Chi Minh City')
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    
   }, [])
 
   function isCurrentCityFavorite() {
