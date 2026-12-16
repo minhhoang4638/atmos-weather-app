@@ -24,11 +24,14 @@ export default function DailyForecast({ forecast, unit, language, t }) {
             <div className="forecast-icon">
               {weatherIcons[forecast.weather_code[index]] || '🌤️'}
             </div>
-            <p>
-              {t.high}: {formatTemperature(forecast.temperature_2m_max[index], unit)}
-            </p>
-            <p>
-              {t.low}: {formatTemperature(forecast.temperature_2m_min[index], unit)}
+            <p className="forecast-temps">
+              <strong title={t.high}>
+                {formatTemperature(forecast.temperature_2m_max[index], unit)}
+              </strong>
+              <span className="temp-divider"> / </span>
+              <span className="temp-low" title={t.low}>
+                {formatTemperature(forecast.temperature_2m_min[index], unit)}
+              </span>
             </p>
           </article>
         ))}

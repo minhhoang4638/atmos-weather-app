@@ -7,6 +7,7 @@ import TopControls from './components/TopControls'
 import SearchBar from './components/SearchBar'
 import FavoritesList from './components/FavoritesList'
 import CurrentWeather from './components/CurrentWeather'
+import HourlyForecast from './components/HourlyForecast'
 import ClothingAdvice from './components/ClothingAdvice'
 import DailyForecast from './components/DailyForecast'
 
@@ -17,9 +18,11 @@ function App() {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const [weather, setWeather] = useState(null)
+  const [hourlyForecast, setHourlyForecast] = useState(null)
   const [dailyForecast, setDailyForecast] = useState(null)
   const [unit, setUnit] = useState('C')
   const [language, setLanguage] = useState('vi')
+  const [theme, setTheme] = useState(() => localStorage.getItem('atmos-theme') || 'light')
   const t = translations[language]
   const [favorites, setFavorites] = useState(() => {
     try {
@@ -35,8 +38,12 @@ function App() {
   }, [favorites])
 
   useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme)
+    localStorage.setItem('atmos-theme', theme)
+  }, [theme])
+
+  useEffect(() => {
     handleSearch('Ho Chi Minh City')
-    
   }, [])
 
   function isCurrentCityFavorite() {
@@ -86,6 +93,7 @@ function App() {
     setCurrentPlace(place)
     setSearchedCity(place.name)
     setWeather(forecastData.current)
+    setHourlyForecast(forecastData.hourly)
     setDailyForecast(forecastData.daily)
   }
 
@@ -144,16 +152,22 @@ function App() {
       : currentPlace.nameVi || currentPlace.name
 
   return (
-    <main className={`app weather-${weatherTheme}`}>
-      <TopControls
-        unit={unit}
-        onUnitChange={setUnit}
-        language={language}
-        onLanguageChange={setLanguage}
-      />
+    <main className={`app weather-${weatherTheme} theme-${theme}`}>
+      <header className="app-header">
+        <div>
+          <h1 className="app-title">Atmos</h1>
+          <p className="app-description">{t.description}</p>
+        </div>
 
-      <h1 className="app-title">Atmos</h1>
-      <p className="app-description">{t.description}</p>
+        <TopControls
+          unit={unit}
+          onUnitChange={setUnit}
+          language={language}
+          onLanguageChange={setLanguage}
+          theme={theme}
+          onThemeChange={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))}
+        />
+      </header>
 
       <SearchBar
         city={city}
@@ -182,6 +196,12 @@ function App() {
         isFavorite={isCurrentCityFavorite()}
         onToggleFavorite={toggleFavorite}
         t={t}
+      />
+
+      <HourlyForecast
+        hourly={hourlyForecast}
+        unit={unit}
+        language={language}
       />
 
       <ClothingAdvice weather={weather} t={t} />

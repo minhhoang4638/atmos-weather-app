@@ -1,4 +1,11 @@
-export default function TopControls({ unit, onUnitChange, language, onLanguageChange }) {
+export default function TopControls({
+  unit,
+  onUnitChange,
+  language,
+  onLanguageChange,
+  theme,
+  onThemeChange,
+}) {
   return (
     <div className="top-controls">
       <div className="unit-toggle">
@@ -38,6 +45,17 @@ export default function TopControls({ unit, onUnitChange, language, onLanguageCh
           onClick={() => onLanguageChange('en')}
         >
           EN
+        </button>
+      </div>
+
+      <div className="theme-toggle">
+        <button
+          type="button"
+          onClick={onThemeChange}
+          aria-label="Toggle Light/Dark theme"
+          title={theme === 'light' ? 'Chế độ tối' : 'Chế độ sáng'}
+        >
+          {theme === 'light' ? '🌙' : '☀️'}
         </button>
       </div>
     </div>
