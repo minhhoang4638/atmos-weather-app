@@ -153,6 +153,14 @@ function App() {
 
   return (
     <main className={`app weather-${weatherTheme} theme-${theme}`}>
+      {theme === 'dark' && (
+        <div className="shooting-stars" aria-hidden="true">
+          {Array.from({ length: 7 }).map((_, idx) => (
+            <span className="shooting-star" key={idx}></span>
+          ))}
+        </div>
+      )}
+
       <header className="app-header">
         <div>
           <h1 className="app-title">Atmos</h1>
